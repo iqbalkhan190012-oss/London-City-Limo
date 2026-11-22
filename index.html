@@ -13,7 +13,7 @@
             font-family: Arial, sans-serif;
             text-align: center;
             padding: 20px;
-            background-color: #f0f4f8; /* A soft, cool light gray/blue */
+            background-color: #f0f4f8;
             color: #333;
             margin: 0;
         }
@@ -93,14 +93,21 @@
             background-color: #45a049;
         }
 
-        /* --- NEW WHATSAPP BUTTON STYLE --- */
+        /* --- WHATSAPP BUTTON STYLE --- */
         .wa-btn {
-            background-color: #25D366; /* Official WhatsApp Green */
+            background-color: #25D366;
             font-size: 20px;
         }
         
         .wa-btn:hover {
             background-color: #1EBE5D;
+        }
+
+        .wa-number {
+            font-size: 14px;
+            color: #555;
+            margin-top: -5px;
+            margin-bottom: 10px;
         }
         /* --------------------------------- */
 
@@ -135,7 +142,7 @@
         .quote-form button {
             width: 100%;
             padding: 15px;
-            background-color: #ff9800; /* Orange to stand out */
+            background-color: #ff9800;
             color: white;
             border: none;
             border-radius: 5px;
@@ -163,8 +170,8 @@
         .trust-box {
             margin-top: 30px;
             padding: 20px;
-            background-color: #e8f5e9; /* Very light green */
-            border: 2px solid #4CAF50; /* Green border */
+            background-color: #e8f5e9;
+            border: 2px solid #4CAF50;
             border-radius: 8px;
             max-width: 600px;
             margin-left: auto;
@@ -173,7 +180,7 @@
         }
         
         .trust-box h3 {
-            color: #2e7d32; /* Dark green */
+            color: #2e7d32;
             margin-top: 0;
             margin-bottom: 10px;
         }
@@ -222,7 +229,6 @@
     <h1>London City Limo</h1>
     <p class="subtitle">Premium Airport & Chauffeur Service in London, Ontario</p>
 
-    <!-- Make sure your image is named car.jpg and is inside the images folder -->
     <img src="images/car.jpg" alt="London City Limo White Toyota Highlander" class="hero-image">
 
     <h2>Reliable Limo Service in London, Ontario</h2>
@@ -231,8 +237,10 @@
     <div class="btn-container">
         <a href="sms:+15198715426" class="text-btn">💬 TEXT NOW:<br>(519) 871-5426</a>
         <a href="tel:+15198715426" class="call-btn">📞 OR CALL US</a>
-        <!-- NEW WHATSAPP BUTTON -->
+        
+        <!-- WHATSAPP BUTTON with visible number -->
         <a href="https://wa.me/londoncitylimo" class="wa-btn" target="_blank">💬 CHAT ON WHATSAPP</a>
+        <div class="wa-number">WhatsApp Number: (416) 854-4707</div>
     </div>
 
     <!-- QUOTE REQUEST FORM -->
