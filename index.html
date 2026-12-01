@@ -109,9 +109,8 @@
             margin-top: -5px;
             margin-bottom: 10px;
         }
-        /* --------------------------------- */
 
-        /* --- STYLES FOR QUOTE FORM --- */
+        /* --- STYLES FOR BOOKING FORM --- */
         .quote-form {
             background: white;
             padding: 30px 20px;
@@ -126,6 +125,14 @@
             text-align: center;
             margin-top: 0;
             color: #0078D4;
+        }
+
+        .form-subtext {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.4;
         }
         
         .quote-form input, .quote-form textarea {
@@ -155,7 +162,6 @@
         .quote-form button:hover {
             background-color: #e68a00;
         }
-        /* -------------------------------- */
         
         .contact-box {
             margin-top: 20px;
@@ -203,7 +209,6 @@
             margin-bottom: 8px;
             color: #333;
         }
-        /* -------------------------------- */
         
         .services {
             text-align: left;
@@ -238,18 +243,23 @@
         <a href="sms:+15198715426" class="text-btn">💬 TEXT NOW:<br>(519) 871-5426</a>
         <a href="tel:+15198715426" class="call-btn">📞 OR CALL US</a>
         
-        <!-- WHATSAPP BUTTON with visible number -->
+        <!-- WHATSAPP BUTTON -->
         <a href="https://wa.me/londoncitylimo" class="wa-btn" target="_blank">💬 CHAT ON WHATSAPP</a>
         <div class="wa-number">WhatsApp Number: (416) 854-4707</div>
     </div>
 
-    <!-- QUOTE REQUEST FORM -->
+    <!-- BOOKING FORM -->
     <div class="quote-form">
-        <h2>Get a Free Quote</h2>
+        <h2>Request a Booking</h2>
+        <p class="form-subtext">
+            Prefer to text? Send your pickup, drop-off, and time to <strong>(519) 871-5426</strong> and we will reply right away!<br><br>
+            Or fill out the form below to request a booking in advance:
+        </p>
+        
         <form action="https://formsubmit.co/info@londoncitylimo.com" method="POST">
-            <input type="hidden" name="_subject" value="New Quote Request - London City Limo">
+            <input type="hidden" name="_subject" value="New Booking Request - London City Limo">
             <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_template" value="box">
 
             <label for="name">Your Name:</label>
             <input type="text" id="name" name="Name" required placeholder="John Doe">
@@ -263,10 +273,11 @@
             <label for="dropoff">Dropoff Address:</label>
             <input type="text" id="dropoff" name="Dropoff Location" required placeholder="e.g., 456 Richmond St, London">
 
+            <!-- SIMPLE TEXT INPUT FOR DATE/TIME -->
             <label for="datetime">Date & Time of Ride:</label>
-            <input type="datetime-local" id="datetime" name="Date and Time" required>
+            <input type="text" id="datetime" name="Date and Time" required placeholder="e.g., Dec 1st at 4:30 AM">
 
-            <button type="submit">Request Quote</button>
+            <button type="submit">Submit Booking Request</button>
         </form>
     </div>
 
