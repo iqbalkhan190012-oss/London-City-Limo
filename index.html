@@ -29,16 +29,6 @@
             margin-bottom: 20px;
         }
         
-        .hero-image {
-            width: 100%;
-            max-width: 600px;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            margin-top: 20px; 
-            margin-bottom: 30px;
-        }
-        
         h2 {
             color: #222;
             margin-top: 30px;
@@ -75,32 +65,14 @@
             line-height: 1.4;
         }
         
-        .text-btn {
-            background-color: #0078D4;
-            font-size: 22px;
-        }
+        .text-btn { background-color: #0078D4; font-size: 22px; }
+        .text-btn:hover { background-color: #005a9e; }
         
-        .text-btn:hover {
-            background-color: #005a9e;
-        }
-        
-        .call-btn {
-            background-color: #4CAF50;
-            font-size: 22px;
-        }
-        
-        .call-btn:hover {
-            background-color: #45a049;
-        }
+        .call-btn { background-color: #4CAF50; font-size: 22px; }
+        .call-btn:hover { background-color: #45a049; }
 
-        .wa-btn {
-            background-color: #25D366;
-            font-size: 20px;
-        }
-        
-        .wa-btn:hover {
-            background-color: #1EBE5D;
-        }
+        .wa-btn { background-color: #25D366; font-size: 20px; }
+        .wa-btn:hover { background-color: #1EBE5D; }
 
         .wa-number {
             font-size: 14px;
@@ -170,6 +142,28 @@
             display: inline-block;
         }
 
+        /* --- FIXED SERVICE LIST --- */
+        .services {
+            list-style-type: none; /* Removes the default dots */
+            padding: 0;
+            margin: 0 auto 20px auto;
+            text-align: center;
+            font-size: 18px;
+            color: #444;
+            line-height: 2; /* Gives nice spacing */
+        }
+        /* --------------------------- */
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px; /* Made the image a bit smaller and cleaner */
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin: 20px auto 40px auto; /* Centered it */
+            display: block; /* Fixes the alignment issue */
+        }
+
         .trust-box {
             margin-top: 30px;
             padding: 20px;
@@ -205,15 +199,6 @@
         .trust-list li {
             margin-bottom: 8px;
             color: #333;
-        }
-        
-        .services {
-            text-align: left;
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 18px;
-            color: #444;
-            line-height: 1.8;
         }
         
         hr {
@@ -280,11 +265,11 @@
 
     <hr>
 
-    <!-- Services Text Moved Up -->
     <h2>Our Fleet & Services</h2>
     
     <p>We specialize in airport transfers, corporate travel, long-distance rides, and special events across London, Ontario, and surrounding areas. Book your ride today!</p>
 
+    <!-- Fixed list: It will now center perfectly without the bullet points -->
     <ul class="services">
         <li>✈️ Airport Transfers (YXU, YYZ, YTZ, DTW & Hamilton)</li>
         <li>💍 Wedding & Special Event Transfers</li>
@@ -292,7 +277,7 @@
         <li>🚗 Out-of-Town Rides</li>
     </ul>
 
-    <!-- Car Image Moved to Bottom -->
+    <!-- Fixed Image: Now smaller and centered -->
     <img src="images/car.jpg" alt="London City Limo White Toyota Highlander" class="hero-image">
 
     <hr>
