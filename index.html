@@ -71,9 +71,9 @@
             font-size: 18px;
             color: var(--text-light);
             line-height: 2;
-            background: rgba(255, 255, 255, 0.05); /* Slight glass effect */
+            background: rgba(255, 255, 255, 0.05);
             border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.3); /* Subtle gold border */
+            border: 1px solid rgba(212, 175, 55, 0.3);
             max-width: 500px;
         }
         
@@ -93,7 +93,7 @@
             font-size: 20px;
             font-weight: 700;
             text-decoration: none;
-            border-radius: 50px; /* Pill shape buttons */
+            border-radius: 50px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             width: 90%;
             max-width: 350px;
@@ -177,16 +177,29 @@
             background-color: #b5952f;
         }
         
-        /* --- IMAGES & TRUST --- */
-        .hero-image {
-            width: 100%;
-            max-width: 600px;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        /* --- GALLERY --- */
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
             margin: 30px auto;
-            display: block;
+            max-width: 800px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            max-width: 240px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             border: 2px solid rgba(212, 175, 55, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
         }
 
         .contact-box {
@@ -266,7 +279,6 @@
         </ul>
 
         <div class="btn-container">
-            <!-- THE TEXT BUTTON IS NOW SPLIT INTO 2 LINES -->
             <a href="sms:+15198715426" class="text-btn">💬 TEXT NOW<br>(519) 871-5426</a>
             <a href="tel:+15198715426" class="call-btn">📞 CALL US NOW</a>
             <a href="https://wa.me/londoncitylimo" class="wa-btn" target="_blank">WhatsApp Us</a>
@@ -283,6 +295,8 @@
                 <input type="hidden" name="_subject" value="New Booking Request - London City Limo">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_template" value="table">
+                
+                <input type="hidden" name="_replyto" value="phone">
 
                 <label for="name">Your Name:</label>
                 <input type="text" id="name" name="Name" required placeholder="John Doe">
@@ -315,7 +329,12 @@
         <h2>Our Fleet</h2>
         <p>We specialize in reliable airport transfers, corporate travel, long-distance rides, and special events across London, Ontario, and surrounding areas.</p>
 
-        <img src="images/car.jpg" alt="London City Limo White Toyota Highlander" class="hero-image">
+        <!-- 3-Photo Gallery -->
+        <div class="gallery-container">
+            <img src="images/car.jpg" alt="London City Limo Exterior" class="gallery-img">
+            <img src="images/interior.jpg" alt="London City Limo Interior" class="gallery-img">
+            <img src="images/driver.jpg" alt="London City Limo Driver" class="gallery-img">
+        </div>
 
         <hr>
 
