@@ -134,6 +134,20 @@
             color: var(--primary);
         }
 
+        /* --- RED HOURS BOX --- */
+        .booking-hours {
+            text-align: center;
+            font-size: 15px;
+            color: #d9534f; 
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: #fdf2f2;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.5;
+            border: 1px solid #f5c6cb;
+        }
+
         .form-subtext {
             text-align: center;
             font-size: 16px;
@@ -287,6 +301,12 @@
 
         <div class="quote-form">
             <h2>Request a Booking</h2>
+            
+            <!-- THE RED HOURS BOX -->
+            <div class="booking-hours">
+                Online bookings available 24/7.<br>For calls and texts, please contact us between 5:00 AM and 11:00 PM.
+            </div>
+
             <p class="form-subtext">
                 Fill out the form below for a fast, fixed-rate quote.
             </p>
@@ -295,7 +315,6 @@
                 <input type="hidden" name="_subject" value="New Booking Request - London City Limo">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_template" value="table">
-                
                 <input type="hidden" name="_replyto" value="phone">
 
                 <label for="name">Your Name:</label>
