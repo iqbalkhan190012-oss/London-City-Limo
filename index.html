@@ -396,7 +396,7 @@
     <script type="text/javascript">
         emailjs.init("pxZAgIHCa8inpZjXX");
 
-        // Phone formatting
+        // Phone formatting (XXX) XXX-XXXX
         var phoneInput = document.getElementById('phone');
         phoneInput.addEventListener('input', function(e) {
             var digits = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -413,14 +413,23 @@
 
         var pickupEl, dropoffEl;
 
-        // Load Google Places Autocomplete
+        // Load Google Places Autocomplete (biased to London, Ontario & nearby)
         document.addEventListener('DOMContentLoaded', async function() {
             try {
                 const { PlaceAutocompleteElement } = await google.maps.importLibrary('places');
 
+                const londonCenter = { lat: 42.9849, lng: -81.2453 };
+                const localBias = {
+                    center: londonCenter,
+                    radius: 50000 // 50 km around London
+                };
+
                 pickupEl = new PlaceAutocompleteElement();
                 pickupEl.placeholder = 'Enter pickup address or airport';
                 pickupEl.style.width = '100%';
+                pickupEl.locationBias = localBias;
+                pickupEl.includedRegionCodes = ['ca', 'us'];
+                pickupEl.origin = londonCenter;
                 document.getElementById('pickup-container').appendChild(pickupEl);
 
                 pickupEl.addEventListener('gmp-select', async ({ placePrediction }) => {
@@ -432,6 +441,9 @@
                 dropoffEl = new PlaceAutocompleteElement();
                 dropoffEl.placeholder = 'Enter dropoff address';
                 dropoffEl.style.width = '100%';
+                dropoffEl.locationBias = localBias;
+                dropoffEl.includedRegionCodes = ['ca', 'us'];
+                dropoffEl.origin = londonCenter;
                 document.getElementById('dropoff-container').appendChild(dropoffEl);
 
                 dropoffEl.addEventListener('gmp-select', async ({ placePrediction }) => {
@@ -466,15 +478,11 @@
             btn.textContent = 'Sending...';
             btn.disabled = true;
 
+            // Phone digits without '+' (works for WhatsApp wa.me, tel, sms)
             var phoneRaw = document.getElementById('phone').value;
             var digits = phoneRaw.replace(/\D/g, '');
-            if (digits.length === 10) {
-                document.getElementById('phone_intl').value = '+1' + digits;
-            } else if (digits.length === 11 && digits[0] === '1') {
-                document.getElementById('phone_intl').value = '+' + digits;
-            } else {
-                document.getElementById('phone_intl').value = '+1' + digits;
-            }
+            var ten = digits.slice(-10);
+            document.getElementById('phone_intl').value = '1' + ten;
 
             var emailVal = document.getElementById('email').value.trim();
             document.getElementById('reply_to').value = emailVal ? emailVal : 'info@londoncitylimo.com';
