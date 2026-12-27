@@ -1,11 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>London City Limo | Premium Airport & Chauffeur Service</title>
-    <meta name="description" content="Premium limo and airport transfer service in London, Ontario, Canada. Pre-arranged Pearson pickups, out-of-town transfers, corporate travel, and special events. Fully licensed, insured, and trusted.">
+    <title>London City Limo | Airport & Chauffeur Service in London, Ontario</title>
+    <meta name="description" content="London City Limo offers premium airport transfers, pre-arranged Pearson (YYZ) pickups, and chauffeur service in London, Ontario, Canada. Fully licensed & insured. Call (519) 871-5426.">
+    <meta name="geo.region" content="CA-ON" />
+    <meta name="geo.placename" content="London, Ontario" />
+
+    <!-- LocalBusiness / LimousineService Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LimousineService",
+      "name": "London City Limo",
+      "alternateName": "London City Limousine",
+      "url": "https://londoncitylimo.com",
+      "image": "https://londoncitylimo.com/images/car.jpg",
+      "telephone": "+1-519-871-5426",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1143 Foxhunt Rd",
+        "addressLocality": "London",
+        "addressRegion": "ON",
+        "postalCode": "N6G 0C7",
+        "addressCountry": "CA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 43.0036,
+        "longitude": -81.2969
+      },
+      "areaServed": [
+        { "@type": "City", "name": "London, Ontario" },
+        { "@type": "City", "name": "St. Thomas, Ontario" },
+        { "@type": "City", "name": "Strathroy, Ontario" },
+        { "@type": "City", "name": "Woodstock, Ontario" },
+        { "@type": "City", "name": "Ingersoll, Ontario" },
+        { "@type": "City", "name": "Toronto, Ontario" },
+        { "@type": "City", "name": "Hamilton, Ontario" },
+        { "@type": "City", "name": "Detroit, Michigan" }
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    }
+    </script>
 
     <style>
         :root {
@@ -45,9 +90,15 @@
             font-size: 20px;
             color: var(--accent);
             margin-top: 0;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             font-weight: 400;
             letter-spacing: 0.5px;
+        }
+
+        .location-line {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 20px;
         }
         
         h2 {
@@ -290,7 +341,8 @@
 
     <div class="container">
         <h1>London City Limo</h1>
-        <p class="subtitle">Premium Airport & Chauffeur Service</p>
+        <p class="subtitle">Premium Airport & Chauffeur Service in London, Ontario, Canada</p>
+        <p class="location-line">📍 Serving London, ON, St. Thomas, Strathroy, Woodstock & surrounding areas • ✈️ YXU, YYZ, YTZ & DTW</p>
 
         <ul class="top-services">
             <li>✈️ Airport Transfers (YXU, YYZ, YTZ, DTW)</li>
@@ -356,12 +408,12 @@
 
         <hr>
 
-        <h2>Our Fleet</h2>
-        <p>Experience comfort in our <strong>Toyota Highlander XLE Hybrid</strong>. We specialize in reliable airport transfers, pre-arranged Pearson pickups, in-town and out-of-town rides, corporate travel, and special events across London, Ontario, and surrounding areas.</p>
+        <h2>Our Fleet & Service Area</h2>
+        <p>Experience comfort in our <strong>Toyota Highlander XLE Hybrid</strong>. We specialize in reliable airport transfers to London International Airport (YXU), Toronto Pearson (YYZ), Billy Bishop (YTZ), and Detroit (DTW), plus corporate travel along Highway 401/402, Western University events, wedding transportation, and out-of-town rides across London, Ontario and surrounding towns.</p>
 
         <div class="gallery-container">
-            <img src="images/car.jpg" alt="London City Limo Toyota Highlander Exterior" class="gallery-img">
-            <img src="images/interior.jpg" alt="London City Limo Interior" class="gallery-img">
+            <img src="images/car.jpg" alt="London City Limo Toyota Highlander Exterior in London, Ontario" class="gallery-img">
+            <img src="images/interior.jpg" alt="London City Limo Interior Toyota Highlander" class="gallery-img">
             <img src="images/driver.jpg" alt="London City Limo Driver" class="gallery-img">
         </div>
 
@@ -378,6 +430,8 @@
         </div>
 
         <div class="tax-info">
+            <p><strong>Address:</strong> 1143 Foxhunt Rd, London, ON N6G 0C7, Canada</p>
+            <p><strong>Phone:</strong> <a href="tel:+15198715426" style="color:var(--accent);">(519) 871-5426</a></p>
             <p>HST Registration Number: <strong>829559269RT0001</strong></p>
             <p>Official receipts provided for all rides.</p>
             <p>Contact: <a href="mailto:info@londoncitylimo.com" style="color:var(--accent);">info@londoncitylimo.com</a></p>
@@ -398,7 +452,6 @@
     <script type="text/javascript">
         emailjs.init("pxZAgIHCa8inpZjXX");
 
-        // Phone formatting (XXX) XXX-XXXX
         var phoneInput = document.getElementById('phone');
         phoneInput.addEventListener('input', function(e) {
             var digits = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -415,7 +468,6 @@
 
         var pickupEl, dropoffEl;
 
-        // Load Google Places Autocomplete (biased to London, Ontario & nearby)
         document.addEventListener('DOMContentLoaded', async function() {
             try {
                 const { PlaceAutocompleteElement } = await google.maps.importLibrary('places');
@@ -423,7 +475,7 @@
                 const londonCenter = { lat: 42.9849, lng: -81.2453 };
                 const localBias = {
                     center: londonCenter,
-                    radius: 50000 // 50 km around London
+                    radius: 50000
                 };
 
                 pickupEl = new PlaceAutocompleteElement();
@@ -458,7 +510,6 @@
             }
         });
 
-        // Submit form via EmailJS
         document.getElementById('bookingForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
@@ -480,7 +531,6 @@
             btn.textContent = 'Sending...';
             btn.disabled = true;
 
-            // Phone digits without '+' (works for WhatsApp wa.me, tel, sms)
             var phoneRaw = document.getElementById('phone').value;
             var digits = phoneRaw.replace(/\D/g, '');
             var ten = digits.slice(-10);
